@@ -30,7 +30,7 @@ aggregated_products AS(
 	
 	/*compare paid marketing vs free traffic*/
 	CASE 
-		WHEN campaign_name IN ('Milwaukee-Ogród-Shopping', 'Milwaukee – Narzedzia4you – Search Website traffic-Search-3','PMax | Distar | Sprzedaż | Polska', 'ceneo / referral') 
+		WHEN campaign_name IN ('PowerBrand-Shopping', 'PowerBrand – ElectroStore – Search Website','PMax | DiamondTools | Sprzedaż | Polska', 'comparison_engine / referral') 
 	    THEN 'Paid Marketing'
 		ELSE 'Free source'
 	END AS traffic_channel_type,
