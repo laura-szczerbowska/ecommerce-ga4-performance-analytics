@@ -3,7 +3,7 @@
 </div>
 
 # Analiza Efektywności Produktowej i Konwersji GA4: Macierz Asortymentowa & Silnik Rekomendacji (Python | SQL | Power BI)
-
+**Najważniejsze w projekcie:** kompletny potok danych (Python → PostgreSQL → Power BI), prawdziwe (lecz zanonimizowane) dane e-commerce, macierz decyzyjna produktów, mikro-lejki SKU w etykietkach
 
 <br>
 
@@ -72,7 +72,7 @@ Surowe eksporty GA4 (.csv: kampanie + kategorie)
 
 ## 3. Realizacja Techniczna
 
-### 1) Python - Inżynieria Danych, Profilowanie i Czyszczenie (`etl_pipeline.py`)
+### 1) Python - Inżynieria Danych, Profilowanie i Czyszczenie (`ga4_data_pipeline.py`)
 
 * **Odporność na błędy parsowania:** Zastosowanie kodowania `utf-8-sig` (neutralizacja BOM) oraz parametru `on_bad_lines="skip"`.
 * **Profilowanie i audyt jakości:** Kontrola pierwszych rekordów (`head(3)`), wymiarów zbioru (`shape`), weryfikacja typów danych (`dtypes`), braków wartości (`isna().sum()`) oraz zliczanie duplikatów (`duplicated().sum()`).
