@@ -4,8 +4,8 @@ import pandas as pd
 pd.set_option('display.max_columns', None)
 pd.set_option('display.width', 1000)
 
-file_campaign = "products_campaign.csv"
-file_category = "products_category.csv"
+file_campaign = "data/products_campaign.csv"
+file_category = "data/products_category.csv"
 
 # Schema mapping GA4 raw export
 camp_mapping = {
@@ -44,9 +44,9 @@ def clean_and_export(df, mapping, output_path):
     return df_clean
 
 if __name__ == "__main__":
-    df_camp_raw = load_and_audit(file_campaign, "products_campaign")
-    df_cat_raw = load_and_audit(file_category, "products_category")
+    df_camp_raw = load_and_audit(file_campaign)
+    df_cat_raw = load_and_audit(file_category)
 
-    df_camp = clean_and_export(df_camp_raw, camp_mapping, "campaign.csv")
-    df_cat = clean_and_export(df_cat_raw, cat_mapping, "category.csv")
+    df_camp = clean_and_export(df_camp_raw, camp_mapping, "data/processed/campaign.csv")
+    df_cat = clean_and_export(df_cat_raw, cat_mapping, "data/processed/category.csv")
 
