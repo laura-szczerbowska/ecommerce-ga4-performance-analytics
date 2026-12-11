@@ -4,7 +4,7 @@
 
 
 # GA4 Product Performance & Conversion Analysis: Assortment Matrix & Recommendation Engine (Python | SQL | Power BI)
-**Project focus:** End-to-end pipeline (Python → PostgreSQL → Power BI), real (but anonymized) e-commerce data, Product decision matrix, SKU-level funnel tooltips
+**Project focus:** End-to-end pipeline (Python → PostgreSQL → Power BI), real (but anonymized) e-commerce data, product decision matrix, SKU-level funnel tooltips
 
 <br>
 
