@@ -4,6 +4,7 @@
 
 
 # GA4 Product Performance & Conversion Analysis: Assortment Matrix & Recommendation Engine (Python | SQL | Power BI)
+**Project focus:** End-to-end pipeline (Python → PostgreSQL → Power BI), real (but anonymized) e-commerce data, Product decision matrix, SKU-level funnel tooltips
 
 <br>
 
@@ -46,7 +47,7 @@ E-commerce businesses investing across diverse acquisition channels (Google Ads 
 Raw GA4 CSV Exports (Campaigns + Categories)
        │
        ▼
-1. Python Script (Pandas) - etl_pipeline.py
+1. Python Script (Pandas) - ga4_data_pipeline.py
    ├── UTF-8-sig encoding support and corrupt row filtering
    ├── Quality audit: data types, missing values (isna), duplicates, and distribution stats
    └── Schema normalization into unified analytical columns
@@ -73,7 +74,7 @@ Raw GA4 CSV Exports (Campaigns + Categories)
 ## 3. Technical Implementation
 
 
-### 1) Python - Data Engineering, Profiling & Sanitization (`etl_pipeline.py`)
+### 1) Python - Data Engineering, Profiling & Sanitization (`ga4_data_pipeline.py`)
 
 - **Robust Ingestion:** Implemented `utf-8-sig` encoding handling (BOM neutralisation) along with `on_bad_lines="skip"` for parsing resilience.
 - **Automated Data Profiling:** Audits head samples (`head(3)`), dataset dimensions (`shape`), schema datatypes (`dtypes`), null-rate checks (`isna().sum()`), and duplicate logging (`duplicated().sum()`).
@@ -178,7 +179,7 @@ $$\text{Volume Efficiency Score} = \text{Total Purchased} \times \left( \frac{\t
 <summary><b>Expand Source Code: SQL (products_analysis.sql)</b></summary>    
   
 ```sql
------CREATE OR REPLACE VIEW products_analysis AS
+CREATE OR REPLACE VIEW products_analysis AS
 
 /* join two tables */
 WITH base_joined AS (
@@ -383,7 +384,7 @@ ecommerce-ga4-performance-analytics/
 │   └── processed/
 │       ├── campaign.csv             # Cleaned campaign dataset
 │       └── category.csv             # Cleaned category dataset
-├── ecommerce_performance_dashboard.pbix   # Power BI production report
+├── ecommerce_performance_dashboard.pbix   # Power BI report
 ├── ga4_data_pipeline.py             # Python data cleansing & ETL script
 ├── products_analysis.sql            # View creation and business logic script
 ├── README.md
